@@ -12,6 +12,26 @@ for (const element of document.querySelectorAll("[data-field]")) {
   if (value) element.textContent = value;
 }
 
+for (const element of document.querySelectorAll('[data-field="date"], [data-field="address"]')) {
+  const text = element.textContent;
+  const digitRuns = /[0-9۰-۹٠-٩]+(?:[/.٫][0-9۰-۹٠-٩]+)*/gu;
+  const content = document.createDocumentFragment();
+  let cursor = 0;
+
+  for (const match of text.matchAll(digitRuns)) {
+    content.append(document.createTextNode(text.slice(cursor, match.index)));
+    const digits = document.createElement("span");
+    digits.className = "clear-digits";
+    digits.dir = "ltr";
+    digits.textContent = match[0];
+    content.append(digits);
+    cursor = match.index + match[0].length;
+  }
+
+  content.append(document.createTextNode(text.slice(cursor)));
+  element.replaceChildren(content);
+}
+
 document.title = `دعوت‌نامهٔ عروسی ${invitation.groom} و ${invitation.bride}`;
 
 const locationQuery = `${invitation.latitude},${invitation.longitude}`;
