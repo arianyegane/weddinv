@@ -11,9 +11,13 @@ const publicFiles = new Map([
   ["/assets/cover.webp", ["assets/cover.webp", "image/webp"]],
   ["/assets/floral-frame.webp", ["assets/floral-frame.webp", "image/webp"]],
   ["/assets/wedding.webp", ["assets/wedding.webp", "image/webp"]],
+  ["/assets/venue-map.png", ["assets/venue-map.png", "image/png"]],
   ["/assets/music.mp3", ["assets/music.mp3", "audio/mpeg"]],
   ["/assets/persian-regular.woff2", ["assets/persian-regular.woff2", "font/woff2"]],
   ["/assets/persian-display.woff2", ["assets/persian-display.woff2", "font/woff2"]],
+  ["/assets/gulzar-regular.ttf", ["assets/gulzar-regular.ttf", "font/ttf"]],
+  ["/assets/persian-elegant.woff2", ["assets/persian-elegant.woff2", "font/woff2"]],
+  ["/assets/persian-elegant-bold.woff2", ["assets/persian-elegant-bold.woff2", "font/woff2"]],
   ["/assets/font-license.txt", ["assets/font-license.txt", "text/plain; charset=utf-8"]],
 ]);
 

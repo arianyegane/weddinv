@@ -7,6 +7,8 @@ const invitation = {
   address: "اول جاده مشهد، شاندیز، بلوار مدرس، نبش مدرس ۱/۴",
   googleMapsUrl: "",
   neshanUrl: "https://nshn.ir/23_b1pZwPJAUrq",
+  latitude: 36.360789,
+  longitude: 59.427749,
   // شناسه یا لینک گفت‌وگو در بله، مانند @example یا https://ble.ir/example
   baleUsername: "@arianhamid",
 };

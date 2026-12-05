@@ -14,8 +14,19 @@ for (const element of document.querySelectorAll("[data-field]")) {
 
 document.title = `دعوت‌نامهٔ عروسی ${invitation.groom} و ${invitation.bride}`;
 
+const locationQuery = `${invitation.latitude},${invitation.longitude}`;
+
+const venueMapImage = document.querySelector(".venue-map img");
+let mapZoom = 1;
+document.querySelectorAll("[data-map-zoom]").forEach(button => {
+  button.addEventListener("click", () => {
+    mapZoom = Math.min(1.7, Math.max(1, mapZoom + (button.dataset.mapZoom === "in" ? 0.2 : -0.2)));
+    venueMapImage.style.transform = `scale(${mapZoom})`;
+  });
+});
+
 for (const [id, value] of [
-  ["google-maps", invitation.googleMapsUrl],
+  ["google-maps", invitation.googleMapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${locationQuery}`],
   ["neshan", invitation.neshanUrl],
 ]) {
   if (!/^https:\/\//i.test(value)) continue;

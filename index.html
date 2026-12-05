@@ -9,6 +9,8 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <link rel="preload" href="assets/cover.webp" as="image">
+  <link rel="preload" href="assets/floral-frame.webp" as="image">
+  <link rel="preload" href="assets/gulzar-regular.ttf" as="font" type="font/ttf" crossorigin>
   <title>دعوت‌نامهٔ عروسی</title>
   <script defer src="invitation.js"></script>
   <script defer src="app.js"></script>
@@ -61,16 +63,12 @@
       <section id="home" class="screen home-screen" aria-labelledby="home-title" hidden>
         <p class="invocation">به نام آفریدگار عشق</p>
         <div class="ornament" aria-hidden="true">♡</div>
-        <h1 class="couple home-names" id="home-title">
-          <span data-field="groom">حمید</span>
-          <span class="couple-and">و</span>
-          <span data-field="bride">ریحانه</span>
-        </h1>
+        <h1 class="welcome-title" id="home-title">مشتاق دیدار شما هستیم</h1>
         <p class="lead">با افتخار از شما دعوت می‌کنیم<br>در جشن ازدواج ما شریک شادی‌مان باشید.</p>
         <img class="wedding-photo" src="assets/wedding.webp" alt="" width="900" height="600" decoding="async">
         <a class="button primary" href="#ceremony">
           <svg class="icon"><use href="#i-calendar"></use></svg>
-          <span data-field="date"></span>
+          <span class="date-value" dir="rtl" data-field="date"></span>
         </a>
       </section>
 
@@ -80,7 +78,7 @@
         <dl class="details">
           <div class="detail">
             <svg class="icon"><use href="#i-calendar"></use></svg>
-            <div><dt>تاریخ مراسم</dt><dd data-field="date"></dd></div>
+            <div><dt>تاریخ مراسم</dt><dd class="date-value" dir="rtl" data-field="date"></dd></div>
           </div>
           <div class="detail">
             <svg class="icon"><use href="#i-clock"></use></svg>
@@ -100,10 +98,19 @@
       <section id="venue" class="screen inner-screen" aria-labelledby="venue-title" hidden>
         <h1 id="venue-title">موقعیت تالار</h1>
         <div class="ornament" aria-hidden="true">♡</div>
+        <div class="venue-map">
+          <img src="assets/venue-map.png" alt="نقشهٔ نشان با محل دقیق تالار یلدا" width="640" height="590" decoding="async">
+          <div class="map-zoom" role="group" aria-label="بزرگ‌نمایی نقشه">
+            <button type="button" data-map-zoom="in" aria-label="بزرگ‌نمایی">+</button>
+            <button type="button" data-map-zoom="out" aria-label="کوچک‌نمایی">−</button>
+          </div>
+        </div>
         <div class="venue-card">
           <svg class="icon venue-pin"><use href="#i-pin"></use></svg>
-          <h2 data-field="venue"></h2>
-          <p data-field="address">نشانی دقیق متعاقباً اعلام می‌شود.</p>
+          <div>
+            <h2 data-field="venue"></h2>
+            <p data-field="address">نشانی دقیق متعاقباً اعلام می‌شود.</p>
+          </div>
         </div>
         <div class="stack" id="directions" hidden>
           <a class="button primary full" id="google-maps" target="_blank" rel="noopener" hidden>

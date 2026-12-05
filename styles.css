@@ -5,8 +5,22 @@
 }
 
 @font-face {
-  font-family: Invitation Script;
-  src: url("assets/persian-display.woff2") format("woff2");
+  font-family: Invitation Nastaliq;
+  src: url("assets/gulzar-regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Invitation Naskh;
+  src: url("assets/persian-elegant.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Invitation Naskh;
+  src: url("assets/persian-elegant-bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -119,17 +133,42 @@ main { flex: 1; display: grid; }
   border: 1px solid #e2b974;
   border-radius: 50%;
   box-shadow: inset 0 0 0 2px #fff1c522, 0 3px 8px #2b000449;
+  transition: background-color 240ms ease, color 240ms ease, transform 240ms ease;
 }
 
 .round-control[aria-pressed="true"] { background: #ffdfa3; color: var(--wine); }
+.round-control:hover { transform: translateY(-2px); }
 
 .screen { min-width: 0; text-align: center; }
 .screen:focus { outline: none; }
-.screen:not([hidden]) { animation: reveal 270ms ease-out both; }
+.screen:not([hidden]) { animation: reveal 650ms cubic-bezier(.2,.72,.24,1) both; }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(13px); filter: blur(2px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.screen:not([hidden]) .cover-content > *,
+.screen:not([hidden]).home-screen > * {
+  animation: keepsake-arrive 760ms cubic-bezier(.18,.72,.22,1) both;
+}
+
+.screen:not([hidden]) .cover-content > :nth-child(1),
+.screen:not([hidden]).home-screen > :nth-child(1) { animation-delay: 80ms; }
+.screen:not([hidden]) .cover-content > :nth-child(2),
+.screen:not([hidden]).home-screen > :nth-child(2) { animation-delay: 160ms; }
+.screen:not([hidden]) .cover-content > :nth-child(3),
+.screen:not([hidden]).home-screen > :nth-child(3) { animation-delay: 240ms; }
+.screen:not([hidden]) .cover-content > :nth-child(4),
+.screen:not([hidden]).home-screen > :nth-child(4) { animation-delay: 320ms; }
+.screen:not([hidden]) .cover-content > :nth-child(5),
+.screen:not([hidden]).home-screen > :nth-child(5) { animation-delay: 400ms; }
+.screen:not([hidden]) .cover-content > :nth-child(6),
+.screen:not([hidden]).home-screen > :nth-child(6) { animation-delay: 480ms; }
+
+@keyframes keepsake-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .cover-screen {
@@ -176,8 +215,8 @@ main { flex: 1; display: grid; }
 
 .couple {
   color: var(--wine);
-  font-family: "Invitation Script", Tahoma, serif;
-  font-weight: 700;
+  font-family: "Invitation Nastaliq", "Invitation Naskh", serif;
+  font-weight: 400;
 }
 
 .cover-names {
@@ -190,6 +229,8 @@ main { flex: 1; display: grid; }
 .couple-and { color: var(--gold); font-size: 0.54em; }
 
 .button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,6 +244,7 @@ main { flex: 1; display: grid; }
   font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.65;
+  transition: transform 220ms ease, box-shadow 260ms ease, filter 220ms ease;
 }
 
 .button.primary {
@@ -213,10 +255,24 @@ main { flex: 1; display: grid; }
 }
 
 .button.outline { color: var(--wine); background: #fff4e5; border-color: #b78556; }
-.button:hover { filter: brightness(1.08); }
-.button:active { transform: translateY(1px); }
+.button.primary::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto -35% -45%;
+  width: 30%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, #ffeac25c, transparent);
+  animation: button-glint 1.15s ease-out 620ms both;
+  pointer-events: none;
+}
+.button:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 7px 18px #5a1b1142; }
+.button:active { transform: translateY(1px) scale(.985); }
 .button:disabled { opacity: 0.65; cursor: wait; }
 .button.full { width: 100%; }
+
+@keyframes button-glint {
+  to { left: 125%; }
+}
 
 .inner-screen, .home-screen {
   padding: clamp(8.15rem, 21svh, 10.75rem) clamp(0.95rem, 4.3vw, 1.55rem) 1.1rem;
@@ -225,23 +281,16 @@ main { flex: 1; display: grid; }
 .inner-screen h1 {
   margin-bottom: 0.34rem;
   color: var(--wine);
-  font-size: clamp(1.4rem, 6vw, 1.85rem);
+  font-family: Invitation Naskh, serif;
+  font-size: clamp(1.52rem, 6.2vw, 1.95rem);
   line-height: 1.58;
 }
 
-.invocation { font-size: 0.96rem; font-weight: 700; color: #7d4618; }
+.invocation { font-family: Invitation Naskh, serif; font-size: 1.08rem; font-weight: 700; color: #7d4618; }
 .home-screen .ornament { margin: 0.36rem 0 0.05rem; }
-.home-names {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.21em;
-  font-size: clamp(2rem, 9.5vw, 3.45rem);
-  line-height: 1.82;
-}
+.welcome-title { color: var(--wine); font: 700 clamp(1.55rem, 7vw, 2rem)/1.6 Invitation Naskh, serif; }
 
-.lead { margin: 0.72rem auto 1rem; max-width: 23rem; font-size: 1rem; line-height: 1.9; }
+.lead { margin: 0.72rem auto 1rem; max-width: 23rem; font: 400 1.08rem/1.9 Invitation Naskh, serif; }
 .home-screen .lead { margin: 0.25rem auto 0.9rem; }
 .wedding-photo {
   display: block;
@@ -275,12 +324,49 @@ main { flex: 1; display: grid; }
 }
 .detail .icon { width: 1.65rem; height: 1.65rem; color: var(--gold); }
 .detail dt { color: var(--muted); font-size: 0.88rem; }
-.detail dd { margin: 0; color: var(--wine); font-weight: 700; line-height: 1.7; }
+.detail dd { margin: 0; color: var(--wine); font: 700 1.04rem/1.7 Invitation Naskh, serif; }
+.detail .date-value {
+  font-size: 1.16rem;
+  line-height: 1.9;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.button .date-value { font-size: 1.05rem; }
 
-.venue-card { padding: 1.4rem 0.85rem; margin: 1.2rem 0 0.8rem; }
-.venue-card h2 { color: var(--wine); font-size: 1.25rem; }
-.venue-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; }
-.venue-pin { width: 3rem; height: 3rem; color: var(--gold); }
+.venue-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.58;
+  margin: 1rem 0 0.55rem;
+  overflow: hidden;
+  border: 2px solid #e4c28e;
+  border-radius: var(--rounded);
+  background: #f3e5d1;
+  box-shadow: inset 0 1px 0 #fffcf4, 0 3px 8px #80502e20;
+}
+.venue-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  transition: transform 180ms ease-out;
+}
+.map-zoom { position: absolute; inset-inline-start: 0.55rem; bottom: 0.55rem; display: grid; overflow: hidden; border: 1px solid #cdb998; border-radius: 0.45rem; box-shadow: 0 1px 5px #45241630; }
+.map-zoom button { width: 2rem; height: 1.9rem; padding: 0; border: 0; background: #fffaf0; color: var(--wine); font: 700 1.2rem/1 Invitation Naskh, serif; cursor: pointer; }
+.map-zoom button + button { border-top: 1px solid #dfc9aa; }
+.map-zoom button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.venue-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.8rem;
+  margin: 0.4rem 0 0.75rem;
+  text-align: start;
+}
+.venue-card h2 { margin: 0 0 0.1rem; color: var(--wine); font: 700 1.2rem/1.65 Invitation Naskh, serif; }
+.venue-card p { margin: 0; color: var(--muted); font: 400 0.95rem/1.75 Invitation Naskh, serif; }
+.venue-pin { flex: 0 0 2.2rem; width: 2.2rem; height: 2.2rem; color: var(--gold); }
 .stack { display: grid; gap: 0.55rem; }
 
 .guest-form, .decline-note {
