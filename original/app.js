@@ -17,10 +17,12 @@ document.title = `دعوت‌نامهٔ عروسی ${invitation.groom} و ${invi
 const locationQuery = `${invitation.latitude},${invitation.longitude}`;
 
 const venueMapImage = document.querySelector(".venue-map img");
+const venueMapLink = document.querySelector(".venue-map .map-link");
+if (venueMapLink && invitation.neshanUrl) venueMapLink.href = invitation.neshanUrl;
 let mapZoom = 1;
 document.querySelectorAll("[data-map-zoom]").forEach(button => {
   button.addEventListener("click", () => {
-    mapZoom = Math.min(1.7, Math.max(1, mapZoom + (button.dataset.mapZoom === "in" ? 0.2 : -0.2)));
+    mapZoom = Math.min(2.5, Math.max(1, mapZoom + (button.dataset.mapZoom === "in" ? 0.25 : -0.25)));
     venueMapImage.style.transform = `scale(${mapZoom})`;
   });
 });

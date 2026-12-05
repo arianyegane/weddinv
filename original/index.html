@@ -99,7 +99,9 @@
         <h1 id="venue-title">موقعیت تالار</h1>
         <div class="ornament" aria-hidden="true">♡</div>
         <div class="venue-map">
-          <img src="assets/venue-map.png" alt="نقشهٔ نشان با محل دقیق تالار یلدا" width="640" height="590" decoding="async">
+          <a class="map-link" target="_blank" rel="noopener" aria-label="باز کردن موقعیت در نشان">
+            <img src="assets/venue-map.png" alt="نقشهٔ نشان با محل دقیق تالار یلدا" width="640" height="590" decoding="async">
+          </a>
           <div class="map-zoom" role="group" aria-label="بزرگ‌نمایی نقشه">
             <button type="button" data-map-zoom="in" aria-label="بزرگ‌نمایی">+</button>
             <button type="button" data-map-zoom="out" aria-label="کوچک‌نمایی">−</button>
@@ -113,11 +115,11 @@
           </div>
         </div>
         <div class="stack" id="directions" hidden>
-          <a class="button primary full" id="google-maps" target="_blank" rel="noopener" hidden>
-            <svg class="icon"><use href="#i-map"></use></svg> مسیریابی با Google Maps
-          </a>
           <a class="button outline full" id="neshan" target="_blank" rel="noopener" hidden>
             <svg class="icon"><use href="#i-pin"></use></svg> مسیریابی با نشان
+          </a>
+          <a class="button primary full" id="google-maps" target="_blank" rel="noopener" hidden>
+            <svg class="icon"><use href="#i-map"></use></svg> مسیریابی با Google Maps
           </a>
         </div>
       </section>
