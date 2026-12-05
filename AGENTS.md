@@ -2,11 +2,18 @@
 
 ## Project Structure & Module Organization
 
-The project directory currently contains only this guide. When adding the first source files, follow the chosen framework's directory conventions and document the locations of source code, tests, and assets here. Group related code by feature once there are multiple modules. Keep generated build output and local configuration out of version control.
+The invitation uses shared markup in `index.html`, behavior in `app.js`, and event details in `invitation.js`. Shared styling lives in `styles.css`. The mobile app uses `layout.css` and the classic framed invitation uses `classic.css`. Images, fonts, music, and home-screen icons live in `assets/`.
+
+The original design uses the markup, stylesheet, and wedding photograph in `original/`. All three designs share the event details, navigation logic, and RSVP service.
 
 ## Build, Test, and Development Commands
 
-Build scripts, a development server, and a test runner are pending project setup. When adding tooling, record the required runtime version and the commands for installing dependencies, running locally, building, and testing. Specify the working directory for each command if it needs to run outside the project root.
+Run commands from the project root using Node.js 22. The app uses Node's built-in HTTP server and has no dependency installation or build step.
+
+- `node server.mjs --all` starts mobile, classic, and original on ports 8765, 8766, and 8767 respectively.
+- `node server.mjs --original` starts only the original at `http://127.0.0.1:8767/`. Set `ORIGINAL_PORT` to override its port.
+- `node server.mjs --both` starts the mobile design at `http://127.0.0.1:8765/` and the classic design at `http://127.0.0.1:8766/`.
+- `node server.mjs` serves just the mobile design. `HOST`, `PORT`, and `CLASSIC_PORT` override the listen address and ports when needed.
 
 ## Coding Style & Naming Conventions
 
@@ -15,6 +22,8 @@ Follow the selected language's conventions for indentation and file names. Use d
 ## Testing Guidelines
 
 The test framework and coverage expectations are pending project setup. When adding a test runner, document where tests live, how the runner discovers them, and how to run the full suite. Name tests for the behavior they check and include a regression case when fixing a reproducible bug.
+
+For the mobile page-height regression, run `node server.mjs` from the project root and open the local preview at 320 × 568 and 390 × 844. Enter through the cover and visit all five tabs. Check that the header, paper frame, and tab bar stay in place. On the RSVP tab, choose the decline option, focus the notes field, and scroll until the submit button is visible. Rotate to landscape and return to the cover. The entry button should stay within the visible screen.
 
 ## Commit & Pull Request Guidelines
 

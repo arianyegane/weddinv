@@ -8,6 +8,11 @@ const publicFiles = new Map([
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
   ["/invitation.js", ["invitation.js", "text/javascript; charset=utf-8"]],
+  ["/invitation.webmanifest", ["invitation.webmanifest", "application/manifest+json"]],
+  ["/assets/invitation-192.png", ["assets/invitation-192.png", "image/png"]],
+  ["/assets/invitation-512.png", ["assets/invitation-512.png", "image/png"]],
+  ["/assets/merlot-silk.webp", ["assets/merlot-silk.webp", "image/webp"]],
+  ["/assets/rose-paper.webp", ["assets/rose-paper.webp", "image/webp"]],
   ["/assets/cover.webp", ["assets/cover.webp", "image/webp"]],
   ["/assets/floral-frame.webp", ["assets/floral-frame.webp", "image/webp"]],
   ["/assets/wedding.webp", ["assets/wedding.webp", "image/webp"]],
@@ -45,10 +50,32 @@ function formatMessage(payload) {
 }
 
 export function createInvitationServer({
+  design = "mobile",
   token = process.env.BALE_BOT_TOKEN,
   chatId = process.env.BALE_CHAT_ID,
   fetchBale = globalThis.fetch,
 } = {}) {
+  const files = new Map(publicFiles);
+  if (design === "original") {
+    const originalPage = ["original/index.html", "text/html; charset=utf-8"];
+    files.set("/", originalPage);
+    files.set("/index.html", originalPage);
+    for (const [path, file] of [
+      ["/styles.css", ["original/styles.css", "text/css; charset=utf-8"]],
+      ["/app.js", ["original/app.js", "text/javascript; charset=utf-8"]],
+      ["/invitation.js", ["original/invitation.js", "text/javascript; charset=utf-8"]],
+      ["/assets/cover.webp", ["original/assets/cover.webp", "image/webp"]],
+      ["/assets/floral-frame.webp", ["original/assets/floral-frame.webp", "image/webp"]],
+      ["/assets/wedding.webp", ["original/assets/wedding.webp", "image/webp"]],
+      ["/assets/music.mp3", ["original/assets/music.mp3", "audio/mpeg"]],
+      ["/assets/gulzar-regular.ttf", ["original/assets/gulzar-regular.ttf", "font/ttf"]],
+      ["/assets/persian-elegant.woff2", ["original/assets/persian-elegant.woff2", "font/woff2"]],
+      ["/assets/persian-elegant-bold.woff2", ["original/assets/persian-elegant-bold.woff2", "font/woff2"]],
+      ["/assets/venue-map.png", ["original/assets/venue-map.png", "image/png"]],
+    ]) files.set(path, file);
+  } else {
+    files.set("/layout.css", [design === "classic" ? "classic.css" : "layout.css", "text/css; charset=utf-8"]);
+  }
   const requestsByIp = new Map();
   let minute = 0;
 
@@ -57,7 +84,7 @@ export function createInvitationServer({
     const path = request.url.split("?", 1)[0];
 
     if (path !== "/api/messages") {
-      const file = publicFiles.get(path);
+      const file = files.get(path);
       if (!file || !["GET", "HEAD"].includes(request.method)) return respond(response, 404);
       const [filename, contentType] = file;
       try {
@@ -131,7 +158,21 @@ export function createInvitationServer({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const host = process.env.HOST || "127.0.0.1";
   const port = Number(process.env.PORT || 8765);
-  createInvitationServer().listen(port, host, () => {
-    console.log(`Invitation available at http://${host}:${port}/`);
-  });
+  function serveDesign(design, listenPort) {
+    createInvitationServer({ design }).listen(listenPort, host, () => {
+      console.log(`${design} invitation available at http://${host}:${listenPort}/`);
+    });
+  }
+
+  const all = process.argv.includes("--all");
+  const originalOnly = process.argv.includes("--original");
+  if (!originalOnly) {
+    serveDesign("mobile", port);
+    if (all || process.argv.includes("--both")) {
+      serveDesign("classic", Number(process.env.CLASSIC_PORT || port + 1));
+    }
+  }
+  if (all || originalOnly) {
+    serveDesign("original", Number(process.env.ORIGINAL_PORT || port + 2));
+  }
 }

@@ -1,0 +1,117 @@
+body {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  place-items: stretch;
+}
+.invitation, .invitation:not([data-cover]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.invitation[data-cover] { grid-template-rows: auto minmax(0, 1fr); }
+.end-mark { display: none; }
+.topbar {
+  gap: 0.8rem;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top) + 0.35rem) 1rem 0.35rem;
+}
+.masthead, .cover-link { gap: 0.45rem; min-height: 2.75rem; font-size: 0.86rem; }
+.masthead svg { width: 1.75rem; }
+.music-control { font-size: 0.78rem; padding-inline: 0.8rem; gap: 0.48rem; }
+main { min-height: 0; overflow: hidden; }
+[data-cover] main {
+  margin: 0 0.55rem max(0.55rem, env(safe-area-inset-bottom));
+  grid-template-rows: minmax(0, 1fr);
+  border-radius: 0.75rem;
+}
+.cover-screen {
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+}
+.cover-letter {
+  display: grid;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  grid-template: "portrait" auto "letter" auto / minmax(0, 1fr);
+  align-content: safe center;
+  row-gap: clamp(0.6rem, 2.2dvh, 1.35rem);
+  padding: clamp(1.35rem, 3.6dvh, 2.4rem) 1.5rem 0.6rem;
+}
+.entry-action { grid-area: auto; padding: 0.65rem 1.75rem 1.65rem; }
+.cover-button { width: min(100%, 23rem); min-width: 0; min-height: 3.2rem; margin: 0; }
+.cover-button .icon:first-child { margin-inline-end: auto; }
+.portrait-block { padding: 0.35rem; }
+.portrait-mount {
+  width: clamp(7rem, min(55vw, 28dvh), 16rem);
+  aspect-ratio: 1;
+  padding: 0.22rem;
+}
+.portrait-mount::before { inset: -0.32rem; }
+.wax-seal { width: clamp(2.35rem, 9.5vw, 3rem); right: -0.65rem; bottom: -0.45rem; }
+.cover-heading .crest { display: none; }
+.cover-kicker { font-size: 0.85rem; margin-top: 0.38rem; }
+.cover-names { font-size: clamp(2.7rem, 11vw, 3.65rem); }
+.cover-message { margin: 0.65rem 0 0.55rem; font-size: 0.95rem; }
+.cover-date { font-size: 0.86rem; }
+.invitation:not([data-cover]) main {
+  border-width: 1px 0 0;
+  border-radius: 1.1rem 1.1rem 0 0;
+  box-shadow: none;
+}
+.inner-screen, .home-screen {
+  padding: clamp(2.3rem, 6dvh, 3.7rem) clamp(1.55rem, 7vw, 3.25rem) 2rem;
+}
+.inner-screen h1 { font-size: 1.65rem; }
+.guest-form, .decline-note { gap: 0.5rem; }
+.tabs {
+  margin: 0;
+  padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: #fcf4e7;
+  box-shadow: 0 -2px 9px #60432a0d;
+}
+.tabs a { min-height: 3.3rem; font-size: 0.8rem; }
+.tabs a[aria-current="page"] { color: var(--wine); background: #eddcce; box-shadow: none; }
+.button, .tabs a, .cover-link, .music-control { touch-action: manipulation; }
+@media (min-width: 681px) and (min-height: 541px), (min-width: 1001px), (min-width: 681px) and (pointer: fine) {
+  .invitation, .invitation:not([data-cover]) {
+    width: min(100%, 30rem);
+    height: min(100%, 54rem);
+    place-self: center;
+  }
+  .tabs { border-radius: 0 0 1rem 1rem; }
+}
+@media (max-width: 360px) {
+  .topbar { gap: 0.4rem; padding-inline: 0.75rem; }
+  .music-control, .masthead, .cover-link { white-space: nowrap; }
+  .equalizer { display: none; }
+}
+@media (max-width: 680px) and (max-height: 640px) {
+  .portrait-mount { width: clamp(6.5rem, 21dvh, 8.25rem); }
+  .cover-letter { row-gap: 0.35rem; padding-block: 1.25rem 0.3rem; }
+  .cover-names { font-size: 2.65rem; line-height: 1.8; }
+  .cover-message { margin: 0.4rem 0; font-size: 0.9rem; }
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) and (pointer: coarse) {
+  .cover-letter {
+    grid-template: "letter portrait" auto / minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    padding: 1.15rem 2rem 0.35rem;
+  }
+  .portrait-mount { width: clamp(6.5rem, 34dvh, 11rem); }
+  .cover-names { font-size: 2.5rem; line-height: 1.65; }
+  .cover-message { margin: 0.25rem 0; line-height: 1.7; }
+  .entry-action { padding-block: 0.25rem 1.1rem; }
+  .inner-screen, .home-screen { padding-inline: max(2rem, calc((100% - 31rem) / 2)); }
+}

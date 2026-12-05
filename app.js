@@ -40,6 +40,8 @@ function showScreen(moveFocus = false) {
 
   if (dialog.open) dialog.close();
   if (moveFocus) {
+    screen.scrollTop = 0;
+    if (isCover) screen.querySelector(".cover-letter")?.scrollTo(0, 0);
     window.scrollTo(0, 0);
     screen.tabIndex = -1;
     screen.focus({ preventScroll: true });
@@ -159,11 +161,13 @@ dialog.querySelector("#copy-message").addEventListener("click", async () => {
 
 const music = document.querySelector("#music");
 const musicButton = document.querySelector(".music-control");
+const musicLabel = musicButton.querySelector(".music-label");
 function updateMusicButton() {
   const label = music.paused ? "پخش موسیقی" : "توقف موسیقی";
   musicButton.setAttribute("aria-pressed", String(!music.paused));
   musicButton.setAttribute("aria-label", label);
   musicButton.title = label;
+  if (musicLabel) musicLabel.textContent = label;
 }
 music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
