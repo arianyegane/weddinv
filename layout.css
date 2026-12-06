@@ -1,3 +1,18 @@
+@font-face {
+  font-family: Invitation Naskh;
+  src: url("assets/persian-elegant.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Invitation Naskh;
+  src: url("assets/persian-elegant-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.welcome-title, .inner-screen h1, .lead, .detail dd, .venue-card h2, .venue-card p, .countdown h2 {
+  font-family: "Invitation Naskh", serif;
+}
 html, body {
   overflow: hidden;
   overscroll-behavior-y: none;
@@ -55,6 +70,7 @@ main { min-height: 0; overflow: hidden; }
 .inner-screen, .home-screen {
   padding: clamp(2.3rem, 6dvh, 3.7rem) clamp(1.55rem, 7vw, 3.25rem) 2rem;
 }
+.welcome-title { font-size: clamp(1.375rem, 5.5vw, 1.8rem); }
 .inner-screen h1 { font-size: 1.65rem; }
 .guest-form, .decline-note { gap: 0.5rem; }
 .tabs {

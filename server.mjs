@@ -20,6 +20,7 @@ const publicFiles = new Map([
   ["/assets/music.mp3", ["assets/music.mp3", "audio/mpeg"]],
   ["/assets/persian-regular.woff2", ["assets/persian-regular.woff2", "font/woff2"]],
   ["/assets/persian-display.woff2", ["assets/persian-display.woff2", "font/woff2"]],
+  ["/assets/persian-elegant.woff2", ["original/assets/persian-elegant.woff2", "font/woff2"]],
   ["/assets/persian-elegant-bold.woff2", ["original/assets/persian-elegant-bold.woff2", "font/woff2"]],
   ["/assets/gulzar-regular.ttf", ["original/assets/gulzar-regular.ttf", "font/ttf"]],
   ["/assets/font-license.txt", ["assets/font-license.txt", "text/plain; charset=utf-8"]],
@@ -71,7 +72,6 @@ export function createInvitationServer({
       ["/assets/floral-frame.webp", ["original/assets/floral-frame.webp", "image/webp"]],
       ["/assets/wedding.webp", ["original/assets/wedding.webp", "image/webp"]],
       ["/assets/music.mp3", ["original/assets/music.mp3", "audio/mpeg"]],
-      ["/assets/persian-elegant.woff2", ["original/assets/persian-elegant.woff2", "font/woff2"]],
     ]) files.set(path, file);
   } else {
     files.set("/layout.css", [design === "classic" ? "classic.css" : "layout.css", "text/css; charset=utf-8"]);
@@ -89,7 +89,10 @@ export function createInvitationServer({
       if (!file || !["GET", "HEAD"].includes(request.method)) return respond(response, 404);
       const [filename, contentType] = file;
       try {
-        const content = await readFile(new URL(filename, import.meta.url));
+        let content = await readFile(new URL(filename, import.meta.url));
+        if (design === "classic" && filename === "index.html") {
+          content = Buffer.from(content.toString().replace('data-design="mobile"', 'data-design="classic"'));
+        }
         response.writeHead(200, {
           "Content-Type": contentType,
           "Content-Length": content.length,

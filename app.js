@@ -1,3 +1,13 @@
+const design = document.documentElement.dataset.design;
+if (design === "classic") {
+  for (const template of document.querySelectorAll('template[data-design="classic"]')) {
+    template.replaceWith(template.content);
+  }
+  for (const element of document.querySelectorAll("[data-classic-text]")) {
+    element.textContent = element.dataset.classicText;
+  }
+}
+
 const shell = document.querySelector(".invitation");
 const main = shell.querySelector("main");
 const sections = [...document.querySelectorAll(".screen")];
@@ -153,7 +163,7 @@ function showScreen(moveFocus = false) {
   }
 
   if (dialog.open) dialog.close();
-  if (!isCover && installDialog.open) installDialog.close();
+  if (!isCover && installDialog?.open) installDialog.close();
   if (moveFocus) {
     screen.scrollTop = 0;
     if (isCover) screen.querySelector(".cover-letter")?.scrollTo(0, 0);
@@ -170,33 +180,35 @@ const installControl = document.querySelector(".install-control");
 const standalone = window.matchMedia("(display-mode: standalone)");
 const touchDevice = window.matchMedia("(pointer: coarse)");
 const inAppMode = () => standalone.matches || navigator.standalone || Boolean(document.fullscreenElement);
-let installPrompt = null;
-
-if (isAppleMobile && !inAppMode()) installControl.hidden = false;
-window.addEventListener("beforeinstallprompt", event => {
-  if (!touchDevice.matches || inAppMode()) return;
-  event.preventDefault();
-  installPrompt = event;
-  installControl.hidden = false;
-});
-window.addEventListener("appinstalled", () => {
-  installPrompt = null;
-  installControl.hidden = true;
-});
-installControl.addEventListener("click", async () => {
-  if (installPrompt) {
-    const prompt = installPrompt;
+if (installControl) {
+  let installPrompt = null;
+  if (isAppleMobile && !inAppMode()) installControl.hidden = false;
+  window.addEventListener("beforeinstallprompt", event => {
+    if (!touchDevice.matches || inAppMode()) return;
+    event.preventDefault();
+    installPrompt = event;
+    installControl.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
     installPrompt = null;
     installControl.hidden = true;
-    await prompt.prompt().catch(() => {});
-  } else if (isAppleMobile) {
-    installDialog.showModal();
-  }
-});
+  });
+  installControl.addEventListener("click", async () => {
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = null;
+      installControl.hidden = true;
+      await prompt.prompt().catch(() => {});
+    } else if (isAppleMobile) {
+      installDialog.showModal();
+    }
+  });
+}
 
 document.querySelector(".cover-button").addEventListener("click", event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !touchDevice.matches
-      || inAppMode() || !document.fullscreenEnabled) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (design === "mobile" && music.paused) playMusic();
+  if (!touchDevice.matches || inAppMode() || !document.fullscreenEnabled) return;
   // Keep the link's normal navigation when the browser declines fullscreen.
   document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
 });
@@ -369,15 +381,15 @@ function updateMusicButton() {
 }
 music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
-musicButton.addEventListener("click", async () => {
-  if (!music.paused) {
-    music.pause();
-    return;
-  }
+async function playMusic() {
   try {
     music.volume = 0.42;
     await music.play();
   } catch {
     musicButton.title = "موسیقی در دسترس نیست";
   }
+}
+musicButton.addEventListener("click", () => {
+  if (music.paused) playMusic();
+  else music.pause();
 });

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-design="mobile">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -74,14 +74,16 @@
             ورود به دعوت‌نامه
             <svg class="icon enter-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </a>
-          <button class="install-control" type="button" hidden>افزودن به صفحهٔ اصلی</button>
+          <template data-design="classic">
+            <button class="install-control" type="button" hidden>افزودن به صفحهٔ اصلی</button>
+          </template>
         </div>
       </section>
 
       <section id="home" class="screen home-screen" aria-labelledby="home-title" hidden>
-        <h1 class="welcome-title" id="home-title">به جشن ما خوش آمدید</h1>
+        <h1 class="welcome-title" id="home-title" data-classic-text="به جشن ما خوش آمدید">با کمال مسرت دعوتید به جشن ما</h1>
         <div class="ornament" aria-hidden="true">♡</div>
-        <p class="lead">خوشحالیم که این شب را با ما جشن می‌گیرید.</p>
+        <p class="lead" data-classic-text="خوشحالیم که این شب را با ما جشن می‌گیرید.">در شبی که عشق بهانه کنار هم بودنمان شده ،خوش حالیم که شادی این آغاز را با حضور پر مهرتان قسمت کنیم</p>
         <img class="wedding-photo" src="assets/wedding.webp" alt="تصویرسازی عروس و داماد در باغ" width="1200" height="800" decoding="async">
         <a class="button primary" href="#ceremony">
           <svg class="icon"><use href="#i-calendar"></use></svg>
@@ -203,15 +205,17 @@
     <div class="end-mark" aria-hidden="true"><span>✦</span></div>
   </div>
 
-  <dialog id="install-dialog" aria-labelledby="install-title">
-    <div class="dialog-header">
-      <h2 id="install-title">افزودن به صفحهٔ اصلی</h2>
-    </div>
-    <p>دعوت‌نامه را در سافاری باز کنید. از منوی اشتراک‌گذاری، «Add to Home Screen» را بزنید و اگر گزینهٔ «Open as Web App» را دیدید، آن را روشن کنید. سپس دعوت‌نامه را از آیکون آن باز کنید.</p>
-    <form method="dialog">
-      <button class="button outline full" type="submit">متوجه شدم</button>
-    </form>
-  </dialog>
+  <template data-design="classic">
+    <dialog id="install-dialog" aria-labelledby="install-title">
+      <div class="dialog-header">
+        <h2 id="install-title">افزودن به صفحهٔ اصلی</h2>
+      </div>
+      <p>دعوت‌نامه را در سافاری باز کنید. از منوی اشتراک‌گذاری، «Add to Home Screen» را بزنید و اگر گزینهٔ «Open as Web App» را دیدید، آن را روشن کنید. سپس دعوت‌نامه را از آیکون آن باز کنید.</p>
+      <form method="dialog">
+        <button class="button outline full" type="submit">متوجه شدم</button>
+      </form>
+    </dialog>
+  </template>
 
   <dialog id="bale-dialog" aria-labelledby="bale-title">
     <div class="dialog-header">
