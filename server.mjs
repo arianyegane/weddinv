@@ -75,6 +75,7 @@ export function createInvitationServer({
     ]) files.set(path, file);
   } else {
     files.set("/layout.css", [design === "classic" ? "classic.css" : "layout.css", "text/css; charset=utf-8"]);
+    files.set("/assets/wedding-cover-content.png", ["assets/wedding-cover-content.png", "image/png"]);
   }
   const requestsByIp = new Map();
   let minute = 0;

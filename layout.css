@@ -37,28 +37,15 @@ main { min-height: 0; overflow: hidden; }
 .cover-screen {
   grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   align-items: stretch;
-  min-height: 0;
   padding: 0;
-  gap: 0;
 }
 .cover-letter {
-  display: grid;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  grid-template: "emblem" auto "letter" auto / minmax(0, 1fr);
-  align-content: safe center;
-  row-gap: clamp(0.6rem, 2.2dvh, 1.35rem);
-  padding: clamp(1.35rem, 3.6dvh, 2.4rem) 1.5rem 0.6rem;
+  align-items: start;
+  padding-block: min(14.8cqi, 9dvh) 0.6rem;
 }
-.entry-action { grid-area: auto; padding: 0.65rem 1.75rem 1.65rem; }
+.entry-action { padding: 0.65rem 1.75rem 1.65rem; }
 .cover-button { width: min(100%, 23rem); min-width: 0; min-height: 3.2rem; margin: 0; }
 .cover-button .icon:first-child { margin-inline-end: auto; }
-.cover-emblem { width: clamp(6.75rem, min(43vw, 23dvh), 12rem); }
-.cover-kicker { font-size: 0.85rem; margin-top: 0.38rem; }
-.cover-names { font-size: clamp(2.7rem, 11vw, 3.65rem); }
-.cover-message { margin: 0.55rem 0 0.45rem; font-size: clamp(1.18rem, 5vw, 1.45rem); }
-.cover-date { font-size: 0.86rem; }
 .invitation:not([data-cover]) main {
   border-width: 1px 0 0;
   border-radius: 1.1rem 1.1rem 0 0;
@@ -128,11 +115,8 @@ main { min-height: 0; overflow: hidden; }
   .equalizer { display: none; }
 }
 @media (max-width: 680px) and (max-height: 640px) {
-  .cover-emblem { width: clamp(5.5rem, 17dvh, 7rem); }
-  .cover-letter { row-gap: 0.35rem; padding-block: 0.9rem 0.35rem; }
+  .cover-letter { padding-block: 0.9rem 0.35rem; }
   .entry-action { padding-block: 0.5rem 1.2rem; }
-  .cover-names { font-size: 2.55rem; line-height: 1.4; }
-  .cover-message { margin: 0.3rem 0; font-size: 1.18rem; line-height: 1.55; }
   :is(#home, #ceremony, #venue) {
     padding-block: clamp(1.05rem, 3.5dvh, 1.4rem) 1rem;
   }
@@ -154,14 +138,7 @@ main { min-height: 0; overflow: hidden; }
   #directions .button { min-height: 2.75rem; padding-block: 0.35rem; }
 }
 @media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) and (pointer: coarse) {
-  .cover-letter {
-    grid-template: "letter emblem" auto / minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
-    padding: 1.15rem 2rem 0.35rem;
-  }
-  .cover-emblem { width: clamp(5.5rem, 29dvh, 9rem); }
-  .cover-names { font-size: 2.5rem; }
-  .cover-message { margin: 0.25rem 0; line-height: 1.7; }
+  .cover-letter { padding-block: 1.15rem 0.35rem; }
   .entry-action { padding-block: 0.25rem 1.1rem; }
   .inner-screen, .home-screen { padding-inline: max(2rem, calc((100% - 31rem) / 2)); }
 }

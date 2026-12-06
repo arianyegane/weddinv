@@ -4,19 +4,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Invitation Names;
-  src: url("assets/persian-elegant-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Invitation Nastaliq;
-  src: url("assets/gulzar-regular.ttf") format("truetype");
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --wine: #631e30;
@@ -150,27 +137,47 @@ main::after { inset: 0.9rem; border-color: #b3946645; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-cover] .cover-emblem { animation: seal-settle 950ms cubic-bezier(.16,.78,.3,1) both; }
-  [data-cover] .cover-content { animation: reveal 750ms 80ms ease-out both; }
+[data-cover] main {
+  background-image: linear-gradient(#fef5e940, #fef5e940), url("assets/rose-paper.webp");
 }
-@keyframes seal-settle {
-  from { opacity: 0; transform: translateY(9px) rotate(-1.3deg); }
-  to { opacity: 1; transform: translateY(0) rotate(0); }
-}
-
 .cover-screen {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  align-items: center;
-  column-gap: clamp(1.7rem, 4vw, 4rem);
-  grid-template-rows: 1fr auto auto 1fr;
-  grid-template-areas: ". emblem" "letter emblem" "action emblem" ". emblem";
-  padding: clamp(3.35rem, 5vw, 5rem) clamp(2.65rem, 5.2vw, 5.1rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: clamp(2rem, 4dvh, 3.35rem) clamp(1.6rem, 5.2vw, 5.1rem);
 }
-.cover-letter { display: contents; }
-.cover-content { grid-area: letter; }
-.entry-action { grid-area: action; text-align: center; }
+.cover-letter {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.cover-art {
+  --edge-bleed: clamp(0.35rem, 2cqw, 0.7rem);
+  position: relative;
+  isolation: isolate;
+  width: min(63.2cqw, calc(100cqh * 55 / 112));
+}
+.cover-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Fade the outermost PNG pixels into the surrounding paper, behind the artwork. */
+.cover-art::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--edge-bleed));
+  z-index: -1;
+  pointer-events: none;
+  border-image: url("assets/wedding-cover-content.png") 1 / var(--edge-bleed) stretch;
+  mask-image:
+    linear-gradient(to right, transparent, black var(--edge-bleed), black calc(100% - var(--edge-bleed)), transparent),
+    linear-gradient(to bottom, transparent, black var(--edge-bleed), black calc(100% - var(--edge-bleed)), transparent),
+    radial-gradient(circle at top right, transparent 1.6rem, black 2.2rem);
+  mask-composite: intersect;
+}
+.entry-action { text-align: center; }
 .install-control {
   display: block;
   min-height: 2.75rem;
@@ -185,38 +192,6 @@ main::after { inset: 0.9rem; border-color: #b3946645; }
   touch-action: manipulation;
 }
 #install-dialog p { margin: 0.6rem 0 1rem; line-height: 1.8; }
-.cover-content { display: grid; justify-items: center; }
-.cover-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0.65rem 0 0;
-  color: #6a5944;
-  font-size: 0.95rem;
-}
-.cover-kicker::before, .cover-kicker::after {
-  content: "";
-  width: 1.65rem;
-  height: 1px;
-  background: #b39569;
-}
-.couple, .cover-message {
-  color: var(--wine);
-  font-family: "Invitation Nastaliq", "Invitation Names", "Invitation Sans", Tahoma, serif;
-  font-weight: 400;
-  font-synthesis: none;
-}
-.cover-names {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  column-gap: 0.21em;
-  font-size: clamp(3rem, 5.1vw, 4.7rem);
-  line-height: 1.55;
-  padding-block: 0.05em 0.2em;
-}
-.couple-and { color: var(--gold); font-size: 0.55em; }
 .ornament, .end-mark {
   display: flex;
   align-items: center;
@@ -232,52 +207,6 @@ main::after { inset: 0.9rem; border-color: #b3946645; }
   background: linear-gradient(90deg, transparent, currentColor);
 }
 .ornament::before, .end-mark::before { transform: scaleX(-1); }
-.cover-message { margin: 0.85rem 0 0.7rem; font-size: 1.55rem; line-height: 1.65; }
-.cover-date { display: flex; align-items: center; gap: 0.5rem; color: #79664c; font-size: 0.9rem; }
-.cover-date .icon { width: 1rem; height: 1rem; }
-
-.cover-emblem {
-  grid-area: emblem;
-  position: relative;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: min(100%, 14rem);
-  aspect-ratio: 1;
-  border: 1px solid #bba072;
-  border-radius: 50%;
-  background: radial-gradient(circle, #f8e7cb50 50%, #ead2ab85 100%);
-}
-.cover-emblem::before {
-  content: "";
-  position: absolute;
-  inset: 0.36rem;
-  border: 1px solid #bba0728c;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.wax-seal {
-  position: relative;
-  width: 56%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid #a34a55;
-  border-radius: 47% 54% 46% 52% / 50% 44% 57% 47%;
-  transform: rotate(-12deg);
-  background: radial-gradient(ellipse at 33% 14%, #b15765, #793241 47%, #611c2e 75%, #943b47);
-  box-shadow: inset 1px 2px 3px #e59aa280, inset -2px -3px 3px #471020, 1px 4px 6px #36071852;
-  color: #e8bd9b;
-}
-.wax-seal::before {
-  content: "";
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px solid #b76770;
-  box-shadow: inset 0 1px 3px #421020, 0 1px 1px #db889277;
-}
-.wax-seal svg { width: 58%; height: 58%; filter: drop-shadow(0 1px 1px #39101c); }
 .button {
   display: inline-flex;
   align-items: center;
