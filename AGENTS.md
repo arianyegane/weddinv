@@ -26,6 +26,8 @@ The test framework and coverage expectations are pending project setup. When add
 
 For the mobile page-height regression, run `node server.mjs` from the project root and open the local preview at 320 × 568 and 390 × 844. Enter through the cover and visit all five tabs. Check that the header, paper frame, and tab bar stay in place. On the RSVP tab, choose the decline option, focus the notes field, and scroll until the submit button is visible. Rotate to landscape and return to the cover. The entry button should stay within the visible screen.
 
+On iPhone Safari, type in the guestbook message and the RSVP decline notes with the on-screen keyboard open. In portrait, the focused field and submit button should be visible without manual scrolling, with the tabs above the keyboard and the header in view. Switch between the name and message fields, dismiss the keyboard, and check that the invitation fills the screen again and retains the text.
+
 ## Commit & Pull Request Guidelines
 
 The current workspace has no Git history to establish a commit convention. Use short, imperative subjects such as `Add contributor guide`. In pull requests, summarize the change and how you verified it, link related issues when available, and include screenshots for visible changes.

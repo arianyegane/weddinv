@@ -18,9 +18,11 @@ html, body {
   overscroll-behavior-y: none;
 }
 body {
+  position: fixed;
+  inset: var(--app-viewport-top, 0px) 0 auto;
   min-height: 0;
   height: 100vh;
-  height: min(100dvh, var(--keyboard-viewport-height, 100dvh));
+  height: var(--app-viewport-height, 100dvh);
   padding: 0;
   place-items: stretch;
 }

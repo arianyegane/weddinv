@@ -246,19 +246,38 @@ main.addEventListener("touchend", event => {
 
 main.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
 
-// Some mobile browsers overlay the keyboard without resizing the CSS viewport.
 const viewport = window.visualViewport;
-if (viewport) {
-  function updateKeyboardHeight() {
-    const editing = document.activeElement?.matches(".guest-form input[type='text'], .guest-form textarea");
-    const keyboardOpen = editing && viewport.scale === 1 && window.innerHeight - viewport.height > 100;
-    const rootStyle = document.documentElement.style;
-    if (keyboardOpen) rootStyle.setProperty("--keyboard-viewport-height", `${viewport.height}px`);
-    else rootStyle.removeProperty("--keyboard-viewport-height");
+if (design === "mobile" && viewport) {
+  function fitViewport() {
+    // Safari can pan the visual viewport as well as shrink it when the keyboard opens.
+    const style = document.body.style;
+    const unzoomed = viewport.scale === 1;
+    style.setProperty("--app-viewport-top", unzoomed ? `${viewport.offsetTop}px` : "");
+    style.setProperty("--app-viewport-height", unzoomed ? `${viewport.height}px` : "");
   }
-  viewport.addEventListener("resize", updateKeyboardHeight);
-  document.addEventListener("focusin", updateKeyboardHeight);
-  document.addEventListener("focusout", () => requestAnimationFrame(updateKeyboardHeight));
+
+  function revealFormField() {
+    const field = document.activeElement;
+    if (viewport.scale !== 1 || !field?.matches(".guest-form input[type='text'], .guest-form textarea")) return;
+    const screen = field.closest(".inner-screen");
+    const bounds = screen.getBoundingClientRect();
+    const fieldBounds = field.getBoundingClientRect();
+    let bottom = fieldBounds.bottom;
+    if (field.matches("textarea")) {
+      const submitBottom = field.form.querySelector('[type="submit"]').getBoundingClientRect().bottom;
+      if (submitBottom - fieldBounds.top <= bounds.height) bottom = submitBottom;
+    }
+    const spareHeight = Math.max(0, bounds.height - (bottom - fieldBounds.top));
+    const inset = Math.min(parseFloat(getComputedStyle(screen).scrollPaddingTop), spareHeight / 2);
+    if (fieldBounds.top < bounds.top + inset) screen.scrollTop += fieldBounds.top - bounds.top - inset;
+    else if (bottom > bounds.bottom - inset) screen.scrollTop += bottom - bounds.bottom + inset;
+  }
+
+  viewport.addEventListener("scroll", fitViewport);
+  viewport.addEventListener("resize", fitViewport);
+  new ResizeObserver(revealFormField).observe(main);
+  document.addEventListener("focusin", () => requestAnimationFrame(revealFormField));
+  fitViewport();
 }
 
 const openBale = dialog.querySelector("#open-bale");
