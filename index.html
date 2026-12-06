@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="layout.css">
   <link rel="preload" href="assets/merlot-silk.webp" as="image">
+  <link rel="preload" href="assets/gulzar-regular.ttf" as="font" type="font/ttf" crossorigin>
   <title>دعوت‌نامهٔ عروسی</title>
   <script defer src="invitation.js"></script>
   <script defer src="app.js"></script>
@@ -65,24 +66,18 @@
       <section id="cover" class="screen cover-screen" aria-labelledby="cover-title">
         <div class="cover-letter">
           <div class="cover-content">
-            <div class="cover-heading">
-              <svg class="crest" viewBox="0 0 52 42" aria-hidden="true"><use href="#i-rings"></use></svg>
-              <p class="cover-kicker"><span>دعوت‌نامهٔ جشن ازدواج</span></p>
-            </div>
+            <p class="cover-kicker">دعوت‌نامهٔ جشن ازدواج</p>
             <h1 class="couple cover-names" id="cover-title">
-              <span data-field="groom">حمید</span>
-              <span class="couple-and">و</span>
               <span data-field="bride">ریحانه</span>
+              <span class="couple-and">و</span>
+              <span data-field="groom">حمید</span>
             </h1>
             <div class="ornament" aria-hidden="true">❖</div>
-            <p class="cover-message">با افتخار از شما دعوت می‌کنیم<br>در جشن ازدواج ما شریک شادی‌مان باشید.</p>
+            <p class="cover-message">از آن روز که دل به هم سپردیم<br>بهار از خانه‌مان آغاز شد</p>
             <p class="cover-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span data-field="date"></span></p>
           </div>
-          <div class="portrait-block">
-            <div class="portrait-mount">
-              <img class="cover-photo" src="assets/wedding.webp" alt="تصویرسازی عروس و داماد" width="1200" height="800" fetchpriority="high">
-              <span class="wax-seal" aria-hidden="true"><svg viewBox="0 0 52 42"><use href="#i-rings"></use></svg></span>
-            </div>
+          <div class="cover-emblem" aria-hidden="true">
+            <span class="wax-seal"><svg viewBox="0 0 52 42"><use href="#i-rings"></use></svg></span>
           </div>
         </div>
         <div class="entry-action">
@@ -91,22 +86,18 @@
             ورود به دعوت‌نامه
             <svg class="icon enter-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </a>
+          <button class="install-control" type="button" hidden>افزودن به صفحهٔ اصلی</button>
         </div>
       </section>
 
       <section id="home" class="screen home-screen" aria-labelledby="home-title" hidden>
-        <p class="invocation">به نام آفریدگار عشق</p>
+        <h1 class="welcome-title" id="home-title">به جشن ما خوش آمدید</h1>
         <div class="ornament" aria-hidden="true">♡</div>
-        <h1 class="couple home-names" id="home-title">
-          <span data-field="groom">حمید</span>
-          <span class="couple-and">و</span>
-          <span data-field="bride">ریحانه</span>
-        </h1>
-        <p class="lead">با افتخار از شما دعوت می‌کنیم<br>در جشن ازدواج ما شریک شادی‌مان باشید.</p>
+        <p class="lead">خوشحالیم که این شب را با ما جشن می‌گیرید.</p>
         <img class="wedding-photo" src="assets/wedding.webp" alt="تصویرسازی عروس و داماد در باغ" width="1200" height="800" decoding="async">
         <a class="button primary" href="#ceremony">
           <svg class="icon"><use href="#i-calendar"></use></svg>
-          <span data-field="date"></span>
+          جزئیات مراسم
         </a>
       </section>
 
@@ -127,6 +118,16 @@
             <div><dt>محل برگزاری</dt><dd data-field="venue"></dd></div>
           </div>
         </dl>
+        <section class="countdown" aria-labelledby="countdown-title" hidden>
+          <h2 id="countdown-title">زمان باقی‌مانده تا جشن</h2>
+          <dl class="countdown-units" dir="ltr">
+            <div><dt>روز</dt><dd data-countdown-unit="86400"></dd></div>
+            <div><dt>ساعت</dt><dd data-countdown-unit="3600"></dd></div>
+            <div><dt>دقیقه</dt><dd data-countdown-unit="60"></dd></div>
+            <div><dt>ثانیه</dt><dd data-countdown-unit="1"></dd></div>
+          </dl>
+          <p class="countdown-started" hidden>زمان آغاز جشن فرا رسیده است.</p>
+        </section>
         <a class="button primary full" href="#venue">
           <svg class="icon"><use href="#i-map"></use></svg>
           مشاهدهٔ مسیر
@@ -136,17 +137,28 @@
       <section id="venue" class="screen inner-screen" aria-labelledby="venue-title" hidden>
         <h1 id="venue-title">موقعیت تالار</h1>
         <div class="ornament" aria-hidden="true">♡</div>
+        <div class="venue-map" hidden>
+          <a class="map-link" target="_blank" rel="noopener" aria-label="باز کردن موقعیت در نشان">
+            <img src="assets/venue-map.png" alt="نقشهٔ نشان با محل دقیق تالار یلدا" width="640" height="590" decoding="async">
+          </a>
+          <div class="map-zoom" role="group" aria-label="بزرگ‌نمایی نقشه">
+            <button type="button" data-map-zoom="in" aria-label="بزرگ‌نمایی">+</button>
+            <button type="button" data-map-zoom="out" aria-label="کوچک‌نمایی" disabled>−</button>
+          </div>
+        </div>
         <div class="venue-card">
-          <svg class="icon venue-pin"><use href="#i-pin"></use></svg>
-          <h2 data-field="venue"></h2>
-          <p data-field="address">نشانی دقیق متعاقباً اعلام می‌شود.</p>
+          <svg class="icon venue-pin" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <div>
+            <h2 data-field="venue"></h2>
+            <p data-field="address">نشانی دقیق متعاقباً اعلام می‌شود.</p>
+          </div>
         </div>
         <div class="stack" id="directions" hidden>
-          <a class="button primary full" id="google-maps" target="_blank" rel="noopener" hidden>
-            <svg class="icon"><use href="#i-map"></use></svg> مسیریابی با Google Maps
-          </a>
-          <a class="button outline full" id="neshan" target="_blank" rel="noopener" hidden>
+          <a class="button primary full" id="neshan" target="_blank" rel="noopener" hidden>
             <svg class="icon"><use href="#i-pin"></use></svg> مسیریابی با نشان
+          </a>
+          <a class="button outline full" id="google-maps" target="_blank" rel="noopener" hidden>
+            <svg class="icon"><use href="#i-map"></use></svg> مسیریابی با Google Maps
           </a>
         </div>
       </section>
@@ -202,6 +214,16 @@
     </nav>
     <div class="end-mark" aria-hidden="true"><span>✦</span></div>
   </div>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-header">
+      <h2 id="install-title">افزودن به صفحهٔ اصلی</h2>
+    </div>
+    <p>دعوت‌نامه را در سافاری باز کنید. از منوی اشتراک‌گذاری، «Add to Home Screen» را بزنید و اگر گزینهٔ «Open as Web App» را دیدید، آن را روشن کنید. سپس دعوت‌نامه را از آیکون آن باز کنید.</p>
+    <form method="dialog">
+      <button class="button outline full" type="submit">متوجه شدم</button>
+    </form>
+  </dialog>
 
   <dialog id="bale-dialog" aria-labelledby="bale-title">
     <div class="dialog-header">

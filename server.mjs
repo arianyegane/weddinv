@@ -16,9 +16,12 @@ const publicFiles = new Map([
   ["/assets/cover.webp", ["assets/cover.webp", "image/webp"]],
   ["/assets/floral-frame.webp", ["assets/floral-frame.webp", "image/webp"]],
   ["/assets/wedding.webp", ["assets/wedding.webp", "image/webp"]],
+  ["/assets/venue-map.png", ["original/assets/venue-map.png", "image/png"]],
   ["/assets/music.mp3", ["assets/music.mp3", "audio/mpeg"]],
   ["/assets/persian-regular.woff2", ["assets/persian-regular.woff2", "font/woff2"]],
   ["/assets/persian-display.woff2", ["assets/persian-display.woff2", "font/woff2"]],
+  ["/assets/persian-elegant-bold.woff2", ["original/assets/persian-elegant-bold.woff2", "font/woff2"]],
+  ["/assets/gulzar-regular.ttf", ["original/assets/gulzar-regular.ttf", "font/ttf"]],
   ["/assets/font-license.txt", ["assets/font-license.txt", "text/plain; charset=utf-8"]],
 ]);
 
@@ -68,10 +71,7 @@ export function createInvitationServer({
       ["/assets/floral-frame.webp", ["original/assets/floral-frame.webp", "image/webp"]],
       ["/assets/wedding.webp", ["original/assets/wedding.webp", "image/webp"]],
       ["/assets/music.mp3", ["original/assets/music.mp3", "audio/mpeg"]],
-      ["/assets/gulzar-regular.ttf", ["original/assets/gulzar-regular.ttf", "font/ttf"]],
       ["/assets/persian-elegant.woff2", ["original/assets/persian-elegant.woff2", "font/woff2"]],
-      ["/assets/persian-elegant-bold.woff2", ["original/assets/persian-elegant-bold.woff2", "font/woff2"]],
-      ["/assets/venue-map.png", ["original/assets/venue-map.png", "image/png"]],
     ]) files.set(path, file);
   } else {
     files.set("/layout.css", [design === "classic" ? "classic.css" : "layout.css", "text/css; charset=utf-8"]);

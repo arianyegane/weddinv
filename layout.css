@@ -1,7 +1,11 @@
+html, body {
+  overflow: hidden;
+  overscroll-behavior-y: none;
+}
 body {
   min-height: 0;
   height: 100vh;
-  height: 100dvh;
+  height: min(100dvh, var(--keyboard-viewport-height, 100dvh));
   padding: 0;
   place-items: stretch;
 }
@@ -42,7 +46,7 @@ main { min-height: 0; overflow: hidden; }
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  grid-template: "portrait" auto "letter" auto / minmax(0, 1fr);
+  grid-template: "emblem" auto "letter" auto / minmax(0, 1fr);
   align-content: safe center;
   row-gap: clamp(0.6rem, 2.2dvh, 1.35rem);
   padding: clamp(1.35rem, 3.6dvh, 2.4rem) 1.5rem 0.6rem;
@@ -50,23 +54,16 @@ main { min-height: 0; overflow: hidden; }
 .entry-action { grid-area: auto; padding: 0.65rem 1.75rem 1.65rem; }
 .cover-button { width: min(100%, 23rem); min-width: 0; min-height: 3.2rem; margin: 0; }
 .cover-button .icon:first-child { margin-inline-end: auto; }
-.portrait-block { padding: 0.35rem; }
-.portrait-mount {
-  width: clamp(7rem, min(55vw, 28dvh), 16rem);
-  aspect-ratio: 1;
-  padding: 0.22rem;
-}
-.portrait-mount::before { inset: -0.32rem; }
-.wax-seal { width: clamp(2.35rem, 9.5vw, 3rem); right: -0.65rem; bottom: -0.45rem; }
-.cover-heading .crest { display: none; }
+.cover-emblem { width: clamp(6.75rem, min(43vw, 23dvh), 12rem); }
 .cover-kicker { font-size: 0.85rem; margin-top: 0.38rem; }
 .cover-names { font-size: clamp(2.7rem, 11vw, 3.65rem); }
-.cover-message { margin: 0.65rem 0 0.55rem; font-size: 0.95rem; }
+.cover-message { margin: 0.55rem 0 0.45rem; font-size: clamp(1.18rem, 5vw, 1.45rem); }
 .cover-date { font-size: 0.86rem; }
 .invitation:not([data-cover]) main {
   border-width: 1px 0 0;
   border-radius: 1.1rem 1.1rem 0 0;
   box-shadow: none;
+  touch-action: pan-y pinch-zoom;
 }
 .inner-screen, .home-screen {
   padding: clamp(2.3rem, 6dvh, 3.7rem) clamp(1.55rem, 7vw, 3.25rem) 2rem;
@@ -81,8 +78,41 @@ main { min-height: 0; overflow: hidden; }
   background: #fcf4e7;
   box-shadow: 0 -2px 9px #60432a0d;
 }
-.tabs a { min-height: 3.3rem; font-size: 0.8rem; }
-.tabs a[aria-current="page"] { color: var(--wine); background: #eddcce; box-shadow: none; }
+.tabs::before {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  border-radius: 0.79rem;
+  background: #eddcce;
+  pointer-events: none;
+  transform: translateX(calc(var(--active-tab, 0) * (-100% - 0.18rem)));
+  transition: transform 300ms cubic-bezier(.22,.75,.22,1);
+}
+.tabs a {
+  position: relative;
+  min-height: 3.3rem;
+  font-size: 0.8rem;
+  transition: color 180ms ease;
+}
+.tabs a[aria-current="page"] { color: var(--wine); background: transparent; box-shadow: none; }
+.tabs a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% - 0.35rem);
+  bottom: 0.22rem;
+  width: 0.7rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.screen[data-slide="next"] { --slide-offset: 0.85rem; }
+.screen[data-slide="previous"] { --slide-offset: -0.85rem; }
+.screen[data-slide]:not([hidden]) { animation: tab-reveal 300ms cubic-bezier(.22,.75,.22,1) both; }
+@keyframes tab-reveal {
+  from { opacity: 0.35; transform: translateX(var(--slide-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
 .button, .tabs a, .cover-link, .music-control { touch-action: manipulation; }
 @media (min-width: 681px) and (min-height: 541px), (min-width: 1001px), (min-width: 681px) and (pointer: fine) {
   .invitation, .invitation:not([data-cover]) {
@@ -98,19 +128,39 @@ main { min-height: 0; overflow: hidden; }
   .equalizer { display: none; }
 }
 @media (max-width: 680px) and (max-height: 640px) {
-  .portrait-mount { width: clamp(6.5rem, 21dvh, 8.25rem); }
-  .cover-letter { row-gap: 0.35rem; padding-block: 1.25rem 0.3rem; }
-  .cover-names { font-size: 2.65rem; line-height: 1.8; }
-  .cover-message { margin: 0.4rem 0; font-size: 0.9rem; }
+  .cover-emblem { width: clamp(5.5rem, 17dvh, 7rem); }
+  .cover-letter { row-gap: 0.35rem; padding-block: 0.9rem 0.35rem; }
+  .entry-action { padding-block: 0.5rem 1.2rem; }
+  .cover-names { font-size: 2.55rem; line-height: 1.4; }
+  .cover-message { margin: 0.3rem 0; font-size: 1.18rem; line-height: 1.55; }
+  :is(#home, #ceremony, #venue) {
+    padding-block: clamp(1.05rem, 3.5dvh, 1.4rem) 1rem;
+  }
+  .home-screen .lead { margin-bottom: 0.65rem; line-height: 1.7; }
+  .wedding-photo { max-height: 25dvh; margin-bottom: 0.75rem; }
+  #ceremony .details { gap: 0.38rem; margin-block: 0.65rem; }
+  #ceremony .detail { gap: 0.55rem; padding: 0.28rem 0.65rem; }
+  #ceremony .detail .icon { width: 1.35rem; height: 1.35rem; }
+  #ceremony .detail dt { font-size: 0.79rem; line-height: 1.55; }
+  #ceremony .detail dd { line-height: 1.45; }
+  .countdown { margin-bottom: 0.65rem; padding-block: 0.42rem; }
+  .countdown-units { margin-top: 0.3rem; }
+  .countdown-units div { gap: 0.1rem; }
+  .countdown-units dt { line-height: 1.6; }
+  .venue-map { height: clamp(7rem, 23dvh, 9.5rem); margin-block: 0.45rem; }
+  .venue-card { margin-block: 0.45rem; padding-block: 0.42rem; }
+  .venue-card p { line-height: 1.55; }
+  #directions { gap: 0.35rem; }
+  #directions .button { min-height: 2.75rem; padding-block: 0.35rem; }
 }
 @media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) and (pointer: coarse) {
   .cover-letter {
-    grid-template: "letter portrait" auto / minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template: "letter emblem" auto / minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: center;
     padding: 1.15rem 2rem 0.35rem;
   }
-  .portrait-mount { width: clamp(6.5rem, 34dvh, 11rem); }
-  .cover-names { font-size: 2.5rem; line-height: 1.65; }
+  .cover-emblem { width: clamp(5.5rem, 29dvh, 9rem); }
+  .cover-names { font-size: 2.5rem; }
   .cover-message { margin: 0.25rem 0; line-height: 1.7; }
   .entry-action { padding-block: 0.25rem 1.1rem; }
   .inner-screen, .home-screen { padding-inline: max(2rem, calc((100% - 31rem) / 2)); }

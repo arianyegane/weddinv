@@ -12,9 +12,9 @@ for (const element of document.querySelectorAll("[data-field]")) {
   if (value) element.textContent = value;
 }
 
-for (const element of document.querySelectorAll('[data-field="date"], [data-field="address"]')) {
+for (const element of document.querySelectorAll('[data-field="date"], [data-field="address"], [data-field="time"]')) {
   const text = element.textContent;
-  const digitRuns = /[0-9۰-۹٠-٩]+(?:[/.٫][0-9۰-۹٠-٩]+)*/gu;
+  const digitRuns = /[0-9۰-۹٠-٩]+(?:[/:.٫][0-9۰-۹٠-٩]+)*/gu;
   const content = document.createDocumentFragment();
   let cursor = 0;
 
@@ -32,7 +32,8 @@ for (const element of document.querySelectorAll('[data-field="date"], [data-fiel
   element.replaceChildren(content);
 }
 
-document.title = `دعوت‌نامهٔ عروسی ${invitation.groom} و ${invitation.bride}`;
+const coupleNames = `${invitation.bride} و ${invitation.groom}`;
+document.title = `دعوت‌نامهٔ عروسی ${coupleNames}`;
 
 const locationQuery = `${invitation.latitude},${invitation.longitude}`;
 
@@ -135,7 +136,7 @@ for (const form of document.querySelectorAll(".guest-form")) {
     const message = readGuestMessage(form);
     if (!message) return;
     const title = message.type === "rsvp" ? "تأیید حضور در جشن" : "پیام دفتر یادبود";
-    const lines = [`${title} ${invitation.groom} و ${invitation.bride}`, `نام مهمان: ${message.name}`, message.text];
+    const lines = [`${title} ${coupleNames}`, `نام مهمان: ${message.name}`, message.text];
     if (message.notes) lines.push(`توضیحات: ${message.notes}`);
     preparedMessage.value = lines.join("\n");
     copyStatus.textContent = "";

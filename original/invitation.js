@@ -2,7 +2,7 @@ const invitation = {
   groom: "حمید",
   bride: "ریحانه",
   date: "سه‌شنبه، ۱ دی ۱۴۰۵",
-  time: "",
+  time: "از ۱۸:۳۰ تا پاسی از شب",
   venue: "تالار یلدا",
   address: "اول جاده مشهد، شاندیز، بلوار مدرس، نبش مدرس ۱/۴",
   googleMapsUrl: "",
