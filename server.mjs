@@ -28,6 +28,10 @@ const publicFiles = new Map([
 
 const declinedAttendance = "متأسفانه نمی‌توانم بیایم";
 const attendanceOptions = new Set(["با افتخار می‌آیم", declinedAttendance]);
+const coverImages = new Set([
+  "wedding-cover-reyhaneh-hamid.png",
+  "wedding-cover-hamid-reyhaneh.png",
+]);
 const maxBodyBytes = 8192;
 
 function respond(response, status) {
@@ -61,6 +65,8 @@ export function createInvitationServer({
   fetchBale = globalThis.fetch,
 } = {}) {
   const files = new Map(publicFiles);
+  const coverImage = process.env.COVER_IMAGE || "wedding-cover-reyhaneh-hamid.png";
+  if (!coverImages.has(coverImage)) throw new Error("COVER_IMAGE must name a supported wedding cover image");
   if (design === "original") {
     const originalPage = ["original/index.html", "text/html; charset=utf-8"];
     files.set("/", originalPage);
@@ -76,7 +82,7 @@ export function createInvitationServer({
     ]) files.set(path, file);
   } else {
     files.set("/layout.css", [design === "classic" ? "classic.css" : "layout.css", "text/css; charset=utf-8"]);
-    files.set("/assets/wedding-cover-content.png", ["assets/wedding-cover-content.png", "image/png"]);
+    files.set("/assets/wedding-cover-content.png", [`assets/${coverImage}`, "image/png"]);
   }
   const requestsByIp = new Map();
   let minute = 0;
