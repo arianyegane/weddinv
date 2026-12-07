@@ -14,7 +14,7 @@ Run commands from the project root using Node.js 22. The app uses Node's built-i
 - `node server.mjs --original` starts only the original at `http://127.0.0.1:8767/`. Set `ORIGINAL_PORT` to override its port.
 - `node server.mjs --both` starts the mobile design at `http://127.0.0.1:8765/` and the classic design at `http://127.0.0.1:8766/`.
 - `node server.mjs` serves just the mobile design. `HOST`, `PORT`, and `CLASSIC_PORT` override the listen address and ports when needed.
-- For Docker deployment, copy `.env.example` to `.env`, set `BALE_BOT_TOKEN` and `BALE_CHAT_ID`, then run `docker compose up -d --build`. It serves mobile, classic, and original on host ports 8765, 8766, and 8767. `APP_PORT`, `CLASSIC_APP_PORT`, and `ORIGINAL_APP_PORT` override those host ports. Use `docker compose logs -f invitation` to view logs and `docker compose down` to stop.
+- For Docker deployment, copy `.env.example` to `.env`, set `BALE_BOT_TOKEN` and `BALE_CHAT_ID`, then run `docker compose up -d --build`. It serves the mobile design on host port 80, mapped to port 8765 in the container. `APP_PORT` overrides the host port. Use `docker compose logs -f invitation` to view logs and `docker compose down` to stop.
 
 ## Coding Style & Naming Conventions
 
