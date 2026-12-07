@@ -41,11 +41,11 @@ function formatMessage(payload) {
   const text = payload.text.trim();
   if (!name || name.length > 80 || !text || text.length > 1000) return "";
 
-  if (payload.type === "guestbook") return `پیام دفتر یادبود\n#دفتر_یادبود\nنام مهمان: ${name}\n${text}`;
+  if (payload.type === "guestbook") return `نام مهمان: ${name}\n#دفتر_یادبود\n${text}`;
   if (payload.type !== "rsvp" || !attendanceOptions.has(text)) return "";
 
   const attendanceTag = text === declinedAttendance ? "#عدم_حضور" : "#حضور_در_جشن";
-  const message = `تأیید حضور در جشن\n#پاسخ_دعوت ${attendanceTag}\nنام مهمان: ${name}\n${text}`;
+  const message = `نام مهمان: ${name}\n${attendanceTag}\n${text}\n#پاسخ_دعوت`;
   if (text !== declinedAttendance) return message;
 
   const { notes = "" } = payload;
